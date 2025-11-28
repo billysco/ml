@@ -1,0 +1,32 @@
+[package]
+name = "core-ml"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[[example]]
+name = "download_models"
+path = "../examples/download_models.rs"
+
+[dependencies]
+domain = { path = "../domain" }
+
+burn = { workspace = true }
+burn-ndarray = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+# For model downloading
+reqwest = { version = "0.11", features = ["json", "stream"] }
+futures = "0.3"
+
+# For tokenization
+tokenizers = "0.19"
+
+[dev-dependencies]
+tracing-subscriber = "0.3"
+

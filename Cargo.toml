@@ -1,0 +1,52 @@
+[workspace]
+members = [
+    "domain",
+    "jobs",
+    "core-ml",
+    "backend-api",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# Web framework
+axum = { version = "0.7", features = ["ws", "macros"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Database - explicitly disable sqlite to avoid conflicts with Burn
+sqlx = { version = "0.7", default-features = false, features = ["runtime-tokio-rustls", "mysql", "json", "chrono", "macros"] }
+
+# ML framework - v0.16 is stable and avoids dependency conflicts
+burn = { version = "0.16", default-features = false, features = ["std", "train", "metrics"] }
+burn-ndarray = { version = "0.16", default-features = false }
+
+# Observability
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Configuration
+config = "0.14"
+dotenvy = "0.15"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Utilities
+uuid = { version = "1.6", features = ["v4", "serde"] }
+
